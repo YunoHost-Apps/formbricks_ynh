@@ -53,7 +53,7 @@ ynh_script_progression "Installing the app..."
 
 pushd $install_dir
     ynh_exec_as_app pnpm install
-    ynh_exec_as_app NODE_OPTIONS="--max-old-size=3072" TURBO_TELEMETRY_DISABLED=1 pnpm build --concurrency=1
+    ynh_exec_as_app NODE_OPTIONS="--max-old-space-size=3072" TURBO_TELEMETRY_DISABLED=1 pnpm build --concurrency=1
     ynh_exec_as_app TURBO_TELEMETRY_DISABLED=1 pnpm turbo run db:setup
 popd
 
