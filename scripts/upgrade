@@ -28,6 +28,9 @@ ynh_script_progression "Upgrading source files..."
 
 ynh_setup_source --dest_dir="$install_dir" --full_replace --keep=".env"
 
+# Transmit PORT to next start through turbo (turbo filters globalEnv by default)
+ynh_replace_string --match_string '"globalEnv": ["MIGRATE_DATABASE_URL", "SHADOW_DATABASE_URL"]' --replace_string '"globalEnv": ["MIGRATE_DATABASE_URL", "SHADOW_DATABASE_URL", "PORT"]' --target_file "$install_dir/turbo.json"
+
 #=================================================
 # REAPPLY SYSTEM CONFIGURATIONS
 #=================================================
