@@ -58,7 +58,7 @@ ynh_script_progression "Installing $app..."
 pushd $install_dir
     ynh_psql_db_shell <<< "CREATE EXTENSION IF NOT EXISTS vector;"
     ynh_exec_as_app pnpm install
-    ynh_exec_as_app --max-old-size=8192 TURBO_TELEMETRY_DISABLED=1 pnpm build
+    ynh_exec_as_app NODE_OPTIONS="--max-old-space-size=2048" TURBO_TELEMETRY_DISABLED=1 pnpm build --concurrency=1
     ynh_exec_as_app TURBO_TELEMETRY_DISABLED=1 pnpm turbo run db:setup
 popd
 
